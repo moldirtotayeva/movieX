@@ -1,5 +1,6 @@
 package org.example.service;
 
+import org.example.dto.MovieByYear;
 import org.example.entity.Actor;
 import org.example.entity.Director;
 import org.example.entity.Movie;
@@ -51,14 +52,17 @@ public class InputInformationConsole {
         return scanner.nextLine();
     }
 
-    public int getStartYear(){
-        System.out.println("Введите начальный год:");
-        return Integer.parseInt(scanner.nextLine());
-    }
+    public MovieByYear getYears(){
+        MovieByYear movieByYear = new MovieByYear();
 
-    public int getEndYear(){
+        System.out.println("Введите начальный год:");
+        int startYear = Integer.parseInt(scanner.nextLine());
+        movieByYear.setStartYear(startYear);
+
         System.out.println("Введите конечный год:");
-        return Integer.parseInt(scanner.nextLine());
+        int endYear = Integer.parseInt(scanner.nextLine());
+        movieByYear.setEndYear(endYear);
+        return movieByYear;
     }
 
     public Integer chooseMovieForDelete(){

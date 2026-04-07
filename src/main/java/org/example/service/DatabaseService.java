@@ -41,9 +41,8 @@ public class DatabaseService {
 
     private void findByYear(){
         try(MovieDao movieDao = new MovieDao()){
-            int start = information.getStartYear();
-            int end = information.getEndYear();
-            List<Movie> movies = movieDao.filterByYear(new MovieByYear(start, end));
+            MovieByYear movieByYear = information.getYears();
+            List<Movie> movies = movieDao.filterByYear(movieByYear);
             information.printMovie(movies);
         } catch (Exception e) {
             e.printStackTrace();
